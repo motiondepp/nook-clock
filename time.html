@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clock</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:white;
+color:black;
+font-family:sans-serif;
+text-align:center;
+padding:30px 0;
+}
+.date{
+font-size:22px;
+margin-bottom:20px;
+}
+.time{
+font-size:68px;
+margin-bottom:30px;
+}
+.weather{
+font-size:24px;
+line-height:1.6;
+}
+</style>
+</head>
+<body>
+<div id="date"></div>
+<div id="time"></div>
+<div id="weather">Loading...</div>
+
+<script>
+// 时钟
+function update(){
+let d = new Date();
+let h = ('0'+d.getHours()).slice(-2);
+let m = ('0'+d.getMinutes()).slice(-2);
+let date = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+document.getElementById('time').innerText = h+':'+m;
+document.getElementById('date').innerText = date;
+}
+setInterval(update,60000);
+update();
+
+// 西安天气（纯英文，不乱码）
+function weather(){
+fetch('https://wttr.in/Xian?format=%t|%C')
+.then(r=>r.text())
+.then(t=>{
+document.getElementById('weather').innerText = t;
+}).catch(()=>{
+document.getElementById('weather').innerText = "Error";
+});
+}
+weather();
+setInterval(weather,600000);
+</script>
+</body>
+</html>
